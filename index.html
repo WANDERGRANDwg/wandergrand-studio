@@ -81,6 +81,24 @@ input,select,textarea{font-family:inherit;color:var(--text)}
 .wg-dialog-input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:9px 12px;font-size:14px;outline:none;color:#fff;width:280px}
 .wg-dialog-input:focus{border-color:var(--accent)}
 
+/* ---------- Choix initial de langue ---------- */
+#language-gate{position:fixed;inset:0;z-index:9995;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(1000px 650px at 50% 25%,#172844 0%,#070d18 58%,#03060b 100%);color:#e8eef7}
+#language-gate .language-panel{width:min(680px,100%);padding:34px;border:1px solid rgba(255,255,255,.13);border-radius:22px;background:rgba(13,21,35,.91);box-shadow:0 28px 90px rgba(0,0,0,.55);backdrop-filter:blur(22px);text-align:center}
+#language-gate .language-logo{width:54px;height:54px;margin:0 auto 16px;filter:drop-shadow(0 0 18px rgba(59,167,255,.35))}
+#language-gate .language-eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8da5c3;margin-bottom:12px}
+#language-gate h1{font-weight:500;font-size:clamp(23px,4vw,30px);letter-spacing:.2px;margin-bottom:10px}
+#language-gate .language-description{font-size:13px;line-height:1.6;color:#aebbd0;max-width:470px;margin:0 auto 25px}
+#language-gate .language-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+#language-gate .language-option{min-height:112px;padding:17px 10px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.045);color:#e8eef7;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+#language-gate .language-option:hover{transform:translateY(-2px);background:rgba(255,255,255,.085)}
+#language-gate .language-option.active{border-color:var(--accent);background:rgba(59,167,255,.16);box-shadow:0 0 0 1px rgba(59,167,255,.16) inset}
+#language-gate .language-code{display:block;font-size:19px;font-weight:700;letter-spacing:2px;color:#9dcfff;margin-bottom:8px}
+#language-gate .language-name{display:block;font-size:13px;font-weight:600}
+#language-gate .language-native{display:block;font-size:11px;color:#8fa2bc;margin-top:5px}
+#language-gate .language-continue{min-width:190px;padding:11px 22px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+#language-gate .language-continue:hover{filter:brightness(1.12)}
+@media(max-width:560px){#language-gate .language-panel{padding:24px 16px}#language-gate .language-options{grid-template-columns:1fr;gap:8px}#language-gate .language-option{min-height:74px;display:grid;grid-template-columns:58px 1fr;align-items:center;text-align:left;padding:10px 15px}#language-gate .language-code{grid-row:span 2;margin:0;font-size:17px}#language-gate .language-native{margin-top:2px}}
+
 /* ---------- Bureau ---------- */
 #desktop{position:fixed;inset:0;background:var(--bg-desktop);overflow:hidden}
 #wallpaper{position:absolute;inset:0;background-size:cover;background-position:center}
@@ -479,6 +497,22 @@ kbd{font-family:var(--mono);background:rgba(128,150,185,.18);border:1px solid va
   <button class="sd-btn" onclick="location.reload()">RELANCER L'OS</button>
 </div>
 
+<!-- Choix de langue au premier démarrage -->
+<div id="language-gate" role="dialog" aria-modal="true" aria-labelledby="language-title">
+  <div class="language-panel">
+    <div class="language-logo" id="language-logo"></div>
+    <div class="language-eyebrow" id="language-eyebrow">WANDERGRAND OS · CONFIGURATION INITIALE</div>
+    <h1 id="language-title">Choisissez votre langue</h1>
+    <p class="language-description" id="language-description">Sélectionnez la langue de l’interface. Vous pourrez la modifier plus tard dans les Paramètres.</p>
+    <div class="language-options">
+      <button type="button" class="language-option" data-lang="mg"><span class="language-code">MG</span><span class="language-name">Malagasy</span><span class="language-native">Fiteny Malagasy</span></button>
+      <button type="button" class="language-option" data-lang="fr"><span class="language-code">FR</span><span class="language-name">Français</span><span class="language-native">Langue française</span></button>
+      <button type="button" class="language-option" data-lang="en"><span class="language-code">EN</span><span class="language-name">English</span><span class="language-native">English language</span></button>
+    </div>
+    <button type="button" class="language-continue" id="language-continue">Continuer</button>
+  </div>
+</div>
+
 <!-- Sélecteur de profil -->
 <div id="profile-gate">
   <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
@@ -486,7 +520,7 @@ kbd{font-family:var(--mono);background:rgba(128,150,185,.18);border:1px solid va
     <h2 id="pg-title">Qui utilise cet ordinateur ?</h2>
   </div>
   <div class="profiles"></div>
-  <div style="font-size:11px;color:#5c728d;letter-spacing:2px">PROFILS LOCAUX — WANDERGRAND OS</div>
+  <div id="profile-footer-label" style="font-size:11px;color:#5c728d;letter-spacing:2px">PROFILS LOCAUX — WANDERGRAND OS</div>
 </div>
 
 <!-- Bureau -->
@@ -521,6 +555,7 @@ kbd{font-family:var(--mono);background:rgba(128,150,185,.18);border:1px solid va
       <span id="sm-user-name">WANDERGRAND</span>
     </div>
     <div id="sm-power">
+      <span id="sm-power-label" style="font-size:10px;color:var(--text-faint);padding:0 5px"></span>
       <div class="tb-tray-btn" id="sm-settings" title="Paramètres"></div>
       <div class="tb-tray-btn" id="sm-restart" title="Redémarrer"></div>
       <div class="tb-tray-btn" id="sm-shutdown" title="Éteindre"></div>
@@ -7515,35 +7550,86 @@ WG.Settings = {
 WG.I18N = (() => {
   const dict = {
     fr: {
-      start: 'Démarrer', settings: 'Paramètres', taskmanager: 'Gestionnaire de tâches', explorer: 'Explorateur de fichiers',
-      terminal: 'Terminal', shutdown: 'Éteindre', restart: 'Redémarrer', about: 'À propos', newFolder: 'Nouveau dossier',
-      newFile: 'Nouveau fichier', refresh: 'Actualiser', changeWall: 'Changer le fond d\u2019écran', power: 'Alimentation',
-      welcome: 'Bienvenue', welcomeMsg: 'WANDERGRAND OS est prêt. Bonne exploration !', saved: 'Sauvegardé',
-      apps: 'Applications', games: 'Jeux', creative: 'Création', system: 'Système', dev: 'Développement',
-      profileGate: 'Qui utilise cet ordinateur ?', today: 'Aujourd\u2019hui', notifications: 'Notifications'
+      start:'Démarrer', settings:'Paramètres', taskmanager:'Gestionnaire de tâches', explorer:'Explorateur de fichiers',
+      terminal:'Terminal', shutdown:'Éteindre', restart:'Redémarrer', about:'À propos', newFolder:'Nouveau dossier',
+      newFile:'Nouveau fichier', refresh:'Actualiser', changeWall:'Changer le fond d’écran', power:'Alimentation',
+      welcome:'Bienvenue', welcomeMsg:'WANDERGRAND OS est prêt. Bonne exploration !', saved:'Sauvegardé',
+      apps:'Applications', games:'Jeux', creative:'Création', system:'Système', dev:'Développement',
+      profileGate:'Qui utilise cet ordinateur ?', today:'Aujourd’hui', notifications:'Notifications',
+      searchApps:'Rechercher une application…', noResults:'Aucun résultat', newProfile:'Nouveau profil',
+      profileFooter:'PROFILS LOCAUX — WANDERGRAND OS', open:'Ouvrir',
+      languageEyebrow:'WANDERGRAND OS · CONFIGURATION INITIALE', languageTitle:'Choisissez votre langue',
+      languageDescription:'Sélectionnez la langue de l’interface. Vous pourrez la modifier plus tard dans les Paramètres.',
+      languageContinue:'Continuer', languageMg:'Fiteny Malagasy', languageFr:'Langue française', languageEn:'English language',
+      appearance:'Apparence', soundLanguage:'Son & langue', profile:'Profil', performance:'Performances', projects:'Projets', systemSettings:'Système',
+      soundTitle:'Son', volume:'Volume', mute:'Couper le son', language:'Langue', languageHelp:'Langue utilisée pour l’interface de WANDERGRAND OS.',
+      shortcuts:'Raccourcis clavier', languageChanged:'Langue de l’interface mise à jour.'
     },
     en: {
-      start: 'Start', settings: 'Settings', taskmanager: 'Task Manager', explorer: 'File Explorer',
-      terminal: 'Terminal', shutdown: 'Shut down', restart: 'Restart', about: 'About', newFolder: 'New folder',
-      newFile: 'New file', refresh: 'Refresh', changeWall: 'Change wallpaper', power: 'Power',
-      welcome: 'Welcome', welcomeMsg: 'WANDERGRAND OS is ready. Enjoy!', saved: 'Saved',
-      apps: 'Applications', games: 'Games', creative: 'Creative', system: 'System', dev: 'Development',
-      profileGate: 'Who is using this computer?', today: 'Today', notifications: 'Notifications'
+      start:'Start', settings:'Settings', taskmanager:'Task Manager', explorer:'File Explorer',
+      terminal:'Terminal', shutdown:'Shut down', restart:'Restart', about:'About', newFolder:'New folder',
+      newFile:'New file', refresh:'Refresh', changeWall:'Change wallpaper', power:'Power',
+      welcome:'Welcome', welcomeMsg:'WANDERGRAND OS is ready. Enjoy exploring!', saved:'Saved',
+      apps:'Applications', games:'Games', creative:'Creative', system:'System', dev:'Development',
+      profileGate:'Who is using this computer?', today:'Today', notifications:'Notifications',
+      searchApps:'Search applications…', noResults:'No results', newProfile:'New profile',
+      profileFooter:'LOCAL PROFILES — WANDERGRAND OS', open:'Open',
+      languageEyebrow:'WANDERGRAND OS · INITIAL SETUP', languageTitle:'Choose your language',
+      languageDescription:'Choose the language for the interface. You can change it later in Settings.',
+      languageContinue:'Continue', languageMg:'Malagasy language', languageFr:'French language', languageEn:'English language',
+      appearance:'Appearance', soundLanguage:'Sound & language', profile:'Profile', performance:'Performance', projects:'Projects', systemSettings:'System',
+      soundTitle:'Sound', volume:'Volume', mute:'Mute sound', language:'Language', languageHelp:'Language used by the WANDERGRAND OS interface.',
+      shortcuts:'Keyboard shortcuts', languageChanged:'Interface language updated.'
     },
     mg: {
-      start: 'Atomra', settings: 'Kirakira', taskmanager: 'Mpitantana asa', explorer: 'Mpikaroka rakitra',
-      terminal: 'Fitaly', shutdown: 'Akatona', restart: 'Avereno', about: 'Mombamomba', newFolder: 'Lahatahiry vaovao',
-      newFile: 'Rakitra vaovao', refresh: 'Havaozina', changeWall: 'Hanova tontonana', power: 'Hery',
-      welcome: 'Tongasoa', welcomeMsg: 'WANDERGRAND OS vonona daholo. Mirary soa!', saved: 'Voatahiry',
-      apps: 'Rindrambaiko', games: 'Lalao', creative: 'Famorana', system: 'Rafitra', dev: 'Fandrafetana',
-      profileGate: 'Iza no mampiasa ity solosaina ity?', today: 'Androany', notifications: 'Fampandrenesana'
+      start:'Atomboka', settings:'Fikirana', taskmanager:'Mpitantana asa', explorer:'Mpikaroka rakitra',
+      terminal:'Terminal', shutdown:'Vonoy', restart:'Avereno alefa', about:'Mombamomba', newFolder:'Lahatahiry vaovao',
+      newFile:'Rakitra vaovao', refresh:'Havaozy', changeWall:'Ovay ny sary ambadika', power:'Herinaratra',
+      welcome:'Tongasoa', welcomeMsg:'Vonona ny WANDERGRAND OS. Mirary fahafinaretana!', saved:'Voatahiry',
+      apps:'Rindranasa', games:'Lalao', creative:'Famoronana', system:'Rafitra', dev:'Fampandrosoana',
+      profileGate:'Iza no mampiasa ity solosaina ity?', today:'Androany', notifications:'Fampandrenesana',
+      searchApps:'Mitadiava rindranasa…', noResults:'Tsy misy valiny', newProfile:'Mombamomba vaovao',
+      profileFooter:'MOMBAMOMBA EO AN-TOERANA — WANDERGRAND OS', open:'Sokafy',
+      languageEyebrow:'WANDERGRAND OS · FANOMANANA VOALOHANY', languageTitle:'Safidio ny fiteninao',
+      languageDescription:'Safidio ny fitenin’ny interface. Azonao ovaina ao amin’ny Fikirana izany any aoriana.',
+      languageContinue:'Tohizo', languageMg:'Fiteny Malagasy', languageFr:'Fiteny frantsay', languageEn:'Fiteny anglisy',
+      appearance:'Endrika', soundLanguage:'Feo sy fiteny', profile:'Mombamomba', performance:'Fahombiazana', projects:'Tetikasa', systemSettings:'Rafitra',
+      soundTitle:'Feo', volume:'Haben’ny feo', mute:'Atsaharo ny feo', language:'Fiteny', languageHelp:'Fiteny ampiasain’ny interface WANDERGRAND OS.',
+      shortcuts:'Hitsin-dalana amin’ny fitendry', languageChanged:'Novaina ny fitenin’ny interface.'
     }
   };
-  return {
-    langs: ['fr', 'en', 'mg'],
-    t(key) { const lang = WG.Settings.get('lang', 'fr'); return (dict[lang] && dict[lang][key]) || dict.fr[key] || key; },
-    dict
-  };
+  const valid = ['mg','fr','en'];
+  function current() { const v = WG.Settings && WG.Settings.get('lang', 'fr'); return valid.includes(v) ? v : 'fr'; }
+  function t(key) { const lang = current(); return (dict[lang] && dict[lang][key]) || dict.fr[key] || key; }
+  function applyShell() {
+    const lang = current();
+    document.documentElement.lang = lang;
+    const startLabel = document.querySelector('#tb-start span:last-child');
+    if (startLabel) startLabel.textContent = t('start');
+    const search = document.getElementById('sm-search');
+    if (search) search.placeholder = t('searchApps');
+    const searchSettings = document.getElementById('sm-settings');
+    if (searchSettings) searchSettings.title = t('settings');
+    const restart = document.getElementById('sm-restart');
+    if (restart) restart.title = t('restart');
+    const shutdown = document.getElementById('sm-shutdown');
+    if (shutdown) shutdown.title = t('shutdown');
+    const profileTitle = document.getElementById('pg-title');
+    if (profileTitle) profileTitle.textContent = t('profileGate');
+    const profileFooter = document.getElementById('profile-footer-label');
+    if (profileFooter) profileFooter.textContent = t('profileFooter');
+    const powerLabel = document.getElementById('sm-power-label');
+    if (powerLabel) powerLabel.textContent = t('power');
+    return lang;
+  }
+  function change(lang) {
+    const next = valid.includes(lang) ? lang : 'fr';
+    WG.Settings.set('lang', next);
+    applyShell();
+    WG.Events.emit('language:changed', next);
+    return next;
+  }
+  return { langs: valid, t, dict, current, change, applyShell };
 })();
 
 /* ---------- Audio système ---------- */
@@ -8608,7 +8694,7 @@ WG.Desktop = (() => {
         }
         body.appendChild(grid);
       }
-      if (!body.children.length) body.appendChild(WG.UI.el('div', 'sm-cat', 'Aucun résultat'));
+      if (!body.children.length) body.appendChild(WG.UI.el('div', 'sm-cat', WG.I18N.t('noResults')));
     };
     render();
     search.addEventListener('input', () => render(search.value));
@@ -8832,6 +8918,56 @@ WG.Desktop = (() => {
     });
   }
 
+  /* ---------- Choix de langue au premier démarrage ---------- */
+  function languageGate() {
+    if (WG.Store.get('languageSetupDone', false)) {
+      WG.I18N.applyShell();
+      return Promise.resolve();
+    }
+    return new Promise(resolve => {
+      const gate = document.getElementById('language-gate');
+      const logo = document.getElementById('language-logo');
+      if (!gate) { WG.Store.set('languageSetupDone', true); resolve(); return; }
+      if (logo) logo.innerHTML = WG.Icons.get('logo');
+      let selected = WG.I18N.current();
+      const title = document.getElementById('language-title');
+      const eyebrow = document.getElementById('language-eyebrow');
+      const description = document.getElementById('language-description');
+      const next = document.getElementById('language-continue');
+      const options = [...gate.querySelectorAll('[data-lang]')];
+      const render = () => {
+        const d = WG.I18N.dict[selected] || WG.I18N.dict.fr;
+        title.textContent = d.languageTitle;
+        eyebrow.textContent = d.languageEyebrow;
+        description.textContent = d.languageDescription;
+        next.textContent = d.languageContinue;
+        options.forEach(btn => {
+          const lang = btn.dataset.lang;
+          btn.classList.toggle('active', lang === selected);
+          btn.setAttribute('aria-pressed', lang === selected ? 'true' : 'false');
+          const native = btn.querySelector('.language-native');
+          if (native) native.textContent = d[{mg:'languageMg',fr:'languageFr',en:'languageEn'}[lang]];
+        });
+      };
+      options.forEach(btn => btn.addEventListener('click', () => {
+        selected = btn.dataset.lang;
+        render();
+      }));
+      next.addEventListener('click', () => {
+        WG.I18N.change(selected);
+        WG.Store.set('languageSetupDone', true);
+        gate.classList.add('fading');
+        setTimeout(() => {
+          gate.style.display = 'none';
+          gate.classList.remove('fading');
+          resolve();
+        }, 300);
+      }, { once: true });
+      render();
+      gate.style.display = 'flex';
+    });
+  }
+
   /* ---------- Portail de profils ---------- */
   function profileGate() {
     return new Promise(resolve => {
@@ -8853,7 +8989,7 @@ WG.Desktop = (() => {
           zone.appendChild(c);
         }
         const add = WG.UI.el('div', 'profile-card add-card');
-        add.innerHTML = `<div class="avatar" style="background:rgba(255,255,255,.14);color:#fff">+</div><div class="pname">Nouveau profil</div>`;
+        add.innerHTML = `<div class="avatar" style="background:rgba(255,255,255,.14);color:#fff">+</div><div class="pname">${WG.I18N.t('newProfile')}</div>`;
         add.addEventListener('click', async () => {
           const name = await WG.UI.prompt('Nom du profil :', 'Invité', 'Nouveau profil');
           if (!name) return;
@@ -8878,12 +9014,15 @@ WG.Desktop = (() => {
     buildTaskbar();
     desktopContext();
     shortcuts();
+    await languageGate();
+    WG.I18N.applyShell();
     await profileGate();
     buildStartMenu();
     refreshIcons();
     WG.Events.on('settings:changed', k => {
       if (k === 'wallpaper' || k === 'wallpaperCustom' || k === 'wallColor') applyWallpaper();
       if (k === 'theme' || k === 'accent' || k === 'uiScale') applySettings();
+      if (k === 'lang') WG.I18N.applyShell();
     });
     WG.Events.on('fs:changed', d => { if (String(d.path).startsWith(WG.FS.PATHS.DESKTOP)) refreshIcons(); });
     WG.UI.notify(WG.I18N.t('welcome'), WG.I18N.t('welcomeMsg'), 'logoW');
@@ -12039,19 +12178,19 @@ et les applications : File Explorer, WG Terminal, WG Code Studio, WANDERGRAND AI
       const bodyEl = WG.UI.el('div', 'set-body');
       root.append(nav, bodyEl);
       const sections = [
-        { id: 'apparence', label: 'Apparence', icon: 'image' },
-        { id: 'son', label: 'Son & langue', icon: 'volume' },
-        { id: 'profil', label: 'Profil', icon: 'user' },
-        { id: 'perf', label: 'Performances', icon: 'chart' },
-        { id: 'jeux', label: 'Projets', icon: 'folder' },
-        { id: 'systeme', label: 'Système', icon: 'monitor' }
+        { id: 'apparence', key: 'appearance', icon: 'image' },
+        { id: 'son', key: 'soundLanguage', icon: 'volume' },
+        { id: 'profil', key: 'profile', icon: 'user' },
+        { id: 'perf', key: 'performance', icon: 'chart' },
+        { id: 'jeux', key: 'projects', icon: 'folder' },
+        { id: 'systeme', key: 'systemSettings', icon: 'monitor' }
       ];
       let current = (args && args.section) || 'apparence';
       for (const s of sections) {
         const it = WG.UI.el('div', 'set-nav-item');
         it.dataset.sec = s.id;
         it.appendChild(WG.UI.icon(s.icon, 16));
-        it.appendChild(WG.UI.el('span', null, s.label));
+        it.appendChild(WG.UI.el('span', null, WG.I18N.t(s.key)));
         it.addEventListener('click', () => render(s.id));
         nav.appendChild(it);
       }
@@ -12135,31 +12274,31 @@ et les applications : File Explorer, WG Terminal, WG Code Studio, WANDERGRAND AI
           bodyEl.appendChild(card4);
         }
         if (sec === 'son') {
-          bodyEl.appendChild(WG.UI.el('h2', null, 'Son & langue'));
+          bodyEl.appendChild(WG.UI.el('h2', null, WG.I18N.t('soundLanguage')));
           bodyEl.appendChild(WG.UI.el('div', 'set-desc', 'Volume système, mute et langue de l\u2019interface (français, anglais, malagasy).'));
           const c1 = WG.UI.el('div', 'set-card');
-          c1.appendChild(WG.UI.el('h3', null, 'Son'));
+          c1.appendChild(WG.UI.el('h3', null, WG.I18N.t('soundTitle')));
           const vol = WG.UI.el('div', 'set-line');
           const vr = WG.UI.el('input'); vr.type = 'range'; vr.min = 0; vr.max = 100; vr.value = Math.round(S.get('volume', 0.7) * 100); vr.style.width = '220px';
           const vl = WG.UI.el('b', null, Math.round(S.get('volume', 0.7) * 100) + ' %');
           vr.addEventListener('input', () => { vl.textContent = vr.value + ' %'; S.set('volume', vr.value / 100); });
-          vol.append(WG.UI.el('span', null, 'Volume'), vr, vl);
+          vol.append(WG.UI.el('span', null, WG.I18N.t('volume')), vr, vl);
           c1.appendChild(vol);
           const muteLine = WG.UI.el('div', 'set-line');
-          muteLine.appendChild(WG.UI.el('span', null, 'Couper le son'));
+          muteLine.appendChild(WG.UI.el('span', null, WG.I18N.t('mute')));
           muteLine.appendChild(switchEl(S.get('muted', false), v => S.set('muted', v)));
           c1.appendChild(muteLine);
           bodyEl.appendChild(c1);
           const c2 = WG.UI.el('div', 'set-card');
-          c2.appendChild(WG.UI.el('h3', null, 'Langue'));
+          c2.appendChild(WG.UI.el('h3', null, WG.I18N.t('language')));
           const langSel = WG.UI.el('select', 'wg-input');
-          langSel.innerHTML = `<option value="fr">Français</option><option value="en">English</option><option value="mg">Malagasy</option>`;
+          langSel.innerHTML = `<option value="mg">Malagasy</option><option value="fr">Français</option><option value="en">English</option>`;
           langSel.value = S.get('lang', 'fr');
-          langSel.addEventListener('change', () => { S.set('lang', langSel.value); WG.UI.notify('Langue', 'Interface : ' + langSel.value, 'globe'); });
+          langSel.addEventListener('change', () => { WG.I18N.change(langSel.value); sections.forEach(secItem => { const node = nav.querySelector(`[data-sec="${secItem.id}"] span`); if (node) node.textContent = WG.I18N.t(secItem.key); }); render('son'); WG.UI.notify(WG.I18N.t('language'), WG.I18N.t('languageChanged'), 'globe'); });
           c2.appendChild(WG.UI.el('div', 'set-line', '')).appendChild(langSel);
           bodyEl.appendChild(c2);
           const c3 = WG.UI.el('div', 'set-card');
-          c3.appendChild(WG.UI.el('h3', null, 'Raccourcis clavier'));
+          c3.appendChild(WG.UI.el('h3', null, WG.I18N.t('shortcuts')));
           c3.innerHTML += `
             <div class="set-line"><span><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></span><span class="hint">Terminal</span></div>
             <div class="set-line"><span><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>E</kbd></span><span class="hint">Explorateur</span></div>
